@@ -1,0 +1,193 @@
+<!DOCTYPE html><html lang=es><head><meta charset=utf-8>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>◈ Neon Card Checker Pro</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;padding:26px 14px;color:#dff;font:14px/1.6 "Segoe UI",system-ui,sans-serif;background:#06010f;
+background-image:radial-gradient(600px 320px at 10% -5%,#3a0d5c66,transparent),radial-gradient(520px 300px at 92% 8%,#0b3b5c66,transparent)}
+.c{max-width:960px;margin:auto}
+h1{text-align:center;font-size:23px;letter-spacing:5px;color:#0ff;text-shadow:0 0 8px #0ff,0 0 26px #0ff8,0 0 60px #0ff5}
+.sub{text-align:center;color:#f0f9;font:10px/1.6 system-ui;letter-spacing:3px;text-transform:uppercase;margin:6px 0 18px}
+.grid{display:grid;grid-template-columns:1fr 1.05fr;gap:16px}@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.box{background:#0b0620cc;border:1px solid #0ff3;border-radius:16px;padding:18px;box-shadow:0 0 18px #0ff2,inset 0 0 24px #f0f1}
+label{display:block;font:10px/1.6 system-ui;letter-spacing:2px;color:#0ffb;text-transform:uppercase;margin-bottom:5px}
+input,select{width:100%;padding:11px 13px;border-radius:11px;background:#0a0518;border:1px solid #f0f3;color:#dff;font:14px Consolas,monospace;outline:none}
+input:focus,select:focus{border-color:#0ff;box-shadow:0 0 12px #0ff5}option{background:#0a0518}
+.f{margin-bottom:11px}.r{display:flex;gap:10px}.hint{font:11px Consolas,monospace;min-height:16px}
+.tg{display:flex;align-items:center;gap:7px;font:12px system-ui;color:#8fa;letter-spacing:0;text-transform:none;margin:0;cursor:pointer}
+.tg input{width:auto;accent-color:#0ff}
+button{cursor:pointer;border:0;border-radius:11px;padding:11px 15px;font:600 13px system-ui;color:#06010f;background:linear-gradient(90deg,#0ff,#f0f);box-shadow:0 0 14px #0ff6;transition:.15s}
+button:hover{transform:translateY(-2px);box-shadow:0 0 22px #f0f8}
+.ghost{background:none;color:#0ff;border:1px solid #0ff5;box-shadow:none}
+.btns{display:flex;gap:9px;flex-wrap:wrap}
+.out{font:12.5px/2 Consolas,monospace;background:#050110;border:1px solid #f0f2;border-radius:12px;padding:15px;min-height:320px;white-space:pre-wrap;overflow:auto;box-shadow:inset 0 0 30px #0ff1}
+.hd{color:#f0f;text-shadow:0 0 8px #f0f9}.k{color:#7d8}.a{color:#0ff7}.m{color:#9ff}
+.ok{color:#3f9;text-shadow:0 0 8px #3f98}.no{color:#f5a;text-shadow:0 0 8px #f5a8}.v{color:#dff}
+.bar{height:8px;border-radius:9px;background:#ffffff14;overflow:hidden;margin:12px 0 8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0ff,#f0f);box-shadow:0 0 12px #0ff;transition:width .12s linear}
+.log{font:12px/1.9 Consolas,monospace;color:#9cf}.log b{color:#3f9;font-weight:400}
+.spin{display:inline-block;animation:sp 1s linear infinite;color:#0ff}@keyframes sp{to{transform:rotate(360deg)}}
+.clock{font:11px Consolas,monospace;color:#f0f9;letter-spacing:2px}
+.st{display:flex;gap:9px;margin-top:13px;text-align:center}
+.st div{flex:1;padding:9px;border-radius:12px;background:#0b0620cc;border:1px solid #0ff2}
+.st b{display:block;font-size:19px;color:#0ff;text-shadow:0 0 10px #0ff8}.st span{font:9px/1.6 system-ui;letter-spacing:2px;color:#889}
+table{width:100%;border-collapse:collapse;font:12px Consolas,monospace}
+td,th{padding:7px;border-bottom:1px solid #ffffff14;text-align:left}
+th{font:9px system-ui;letter-spacing:2px;color:#0ff9;text-transform:uppercase}
+.mini{font:10px/1.7 Consolas,monospace;color:#0ff8;letter-spacing:1px}
+</style></head><body><div class=c>
+<h1>◈ NEON CARD CHECKER PRO ◈</h1><p class=sub>luhn gate · bin real · cuentas ia · multi gateway</p>
+<div class=grid>
+<div class=box>
+ <div class=f><label>Número de tarjeta</label><input id=num inputmode=numeric autocomplete=off placeholder="4466 2106 0173 3367"><div class=hint id=lh>Luhn: --</div></div>
+ <div class="r f"><div style=flex:1><label>MM | AAAA</label><input id=exp placeholder="10|2031"><div class=hint id=eh>Vence: --</div></div>
+ <div style=flex:1><label>CVV</label><input id=cvv inputmode=numeric placeholder="389"></div></div>
+ <div class=f><label>Pasarela / Servicio</label><select id=gw>
+  <option data-plan="Premium Individual" data-cyc="Monthly" data-price="11.99">🎵 Spotify · Premium Individual · $11.99/mes</option>
+  <option data-plan="Standard 1080p" data-cyc="Monthly" data-price="15.49">🎬 Netflix · Standard 1080p · $15.49/mes</option>
+  <option data-plan="Premium" data-cyc="Monthly" data-price="13.99">▶️ YouTube · Premium · $13.99/mes</option>
+  <option data-plan="Standard con Ads" data-cyc="Monthly" data-price="7.99">✨ Disney+ · Standard Ads · $7.99/mes</option>
+  <option data-plan="Plus" data-cyc="Monthly" data-price="20.00">🤖 ChatGPT · Plus · $20.00/mes</option>
+  <option data-plan="CC All Apps" data-cyc="Annual" data-price="239.88">🎨 Adobe · CC All Apps · $239.88/año</option>
+  <option data-plan="Prime Membership" data-cyc="Monthly" data-price="14.99">📦 Amazon · Prime · $14.99/mes</option>
+  <option data-plan="Nitro" data-cyc="Monthly" data-price="9.99">🎮 Discord · Nitro · $9.99/mes</option>
+  <option data-plan="iCloud+ 2TB" data-cyc="Monthly" data-price="9.99">☁️ iCloud+ · 2TB · $9.99/mes</option>
+  <option data-plan="Canva Pro" data-cyc="Monthly" data-price="12.99">🖌️ Canva · Pro · $12.99/mes</option>
+  <option data-plan="Guest Booking" data-cyc="One-time" data-price="89.00">🏠 Airbnb · Booking · $89.00</option>
+  <option data-plan="Game Pass Ultimate" data-cyc="Monthly" data-price="16.99">🕹️ Xbox · Game Pass Ultimate · $16.99/mes</option>
+  <option data-plan="Professional" data-cyc="Monthly" data-price="15.00">🧩 Figma · Professional · $15.00/mes</option>
+  <option data-plan="Uber One" data-cyc="Monthly" data-price="9.99">🚗 Uber One · Membership · $9.99/mes</option>
+  <option data-plan="Standard con Ads" data-cyc="Monthly" data-price="16.99">📺 HBO Max · Standard Ads · $16.99/mes</option>
+  <option data-plan="Mega Fan" data-cyc="Monthly" data-price="7.99">🍙 Crunchyroll · Mega Fan · $7.99/mes</option>
+ </select></div>
+ <div class="r f"><div style=flex:1><label>País de la tarjeta</label><select id=cc></select></div>
+ <div style=flex:1><label>Duración del chequeo</label><select id=spd>
+  <option value=5>⚡ Turbo · 5s</option><option value=20>🕒 Normal · 20s</option>
+  <option value=60 selected>🐢 Ultra Real · 60s</option></select></div></div>
+ <div class=f><label>Checked by</label><input id=by value="@UNRESTRICTED"></div>
+ <div class=f style="display:flex;gap:16px"><label class=tg><input type=checkbox id=rk> Modo realista</label><label class=tg><input type=checkbox id=mk checked> Enmascarar</label></div>
+ <div class=btns><button id=go>⚡ Chequear</button><button class=ghost id=gd>🎲 Generar</button><button class=ghost id=sk>⏭ Saltar</button><button class=ghost id=ms>🌐 Todas</button></div>
+ <p class=mini style="margin-top:10px">pruebas: 446621… 🇺🇸 · 522471… 🇨🇴 · 353011… 🇯🇵 · 222300… 🇬🇧 · 340000… 🇺🇸 · 539912… 🇧🇷</p>
+</div>
+<div class=box>
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+  <label style=margin:0>Respuesta</label><button class=ghost id=cp style="padding:6px 11px;font-size:11px">📋 Copiar</button></div>
+ <div class=out id=out></div>
+ <div class=st><div><b id=t1>0</b><span>CHECKS</span></div><div><b id=t2>0</b><span>OK</span></div><div><b id=t3>0</b><span>DECLINED</span></div><div><b id=t4>0%</b><span>RATE</span></div></div>
+ <div id=tb style="margin-top:14px"></div>
+</div></div></div>
+<script>
+const $=s=>document.querySelector(s),D=s=>(s+'').replace(/\D/g,''),fmt=ms=>{const s=ms/1000|0;return String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const N=$('#num'),E=$('#exp'),V=$('#cvv'),G=$('#gw'),O=$('#out');
+window.onerror=m=>O.innerHTML='<span class=no>⚠ Error: '+m+'</span>';
+const hh=s=>{let x=2166136261;for(const c of String(s))x=Math.imul(x^c.charCodeAt(0),16777619);return x>>>0};
+const luhn=s=>{let t=0,a=0;for(let i=s.length-1;i>=0;i--){let v=+s[i];if(a&&(v*=2)>9)v-=9;t+=v;a^=1}return s.length>2&&t%10==0};
+const cd=s=>{let t=0,a=0;for(let i=s.length-1;i>=0;i--){let v=+s[i];if(a&&(v*=2)>9)v-=9;t+=v;a^=1}return(10-t%10)%10};
+const fl=c=>String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt(0)));
+const brand=s=>/^4/.test(s)?'VISA':/^(5[1-5]|2[2-7])/.test(s)?'MASTERCARD':/^3[47]/.test(s)?'AMEX':/^(6011|64[4-9]|65)/.test(s)?'DISCOVER':/^62/.test(s)?'UNIONPAY':/^35/.test(s)?'JCB':/^(5[6-9]|06)/.test(s)?'MAESTRO':'CARD';
+/* BIN real: [prefix, marca, banco, PAIS] -- el país vive aquí, no en una lista suelta */
+const BIN=[['446621','VISA · BUSINESS','Elevations CU','US'],['411111','VISA · CLASSIC','JPMorgan Chase','US'],
+['402400','VISA · CLASSIC','Walgreen CU','US'],['491676','VISA · SIGNATURE','Chase','US'],['400551','VISA · PLATINUM','Bank of America','US'],
+['455678','VISA · GOLD','RBC','CA'],['457182','VISA · PLATINUM','BBVA México','MX'],
+['555555','MASTERCARD · WORLD','Deutsche Bank','DE'],['545454','MASTERCARD · STANDARD','Wells Fargo','US'],
+['522471','MASTERCARD · STANDARD','Bancolombia','CO'],['539912','MASTERCARD · DEBIT','Itaú Unibanco','BR'],
+['222300','MASTERCARD · DEBIT','Monzo','GB'],['272099','MASTERCARD · STANDARD','Barclays','GB'],
+['340000','AMEX · PLATINUM','American Express','US'],['378282','AMEX · PLATINUM','American Express','US'],
+['601111','DISCOVER · ITIN','Discover Bank','US'],['636297','MAESTRO','Santander','ES'],['621226','UNIONPAY','ICBC','CN'],['353011','JCB','MUFG','JP']];
+const CN={US:'United States',GB:'United Kingdom',CA:'Canada',MX:'Mexico',BR:'Brazil',ES:'Spain',DE:'Germany',FR:'France',IT:'Italy',NL:'Netherlands',PT:'Portugal',AR:'Argentina',CL:'Chile',CO:'Colombia',PE:'Peru',AU:'Australia',JP:'Japan',IN:'India',ZA:'South Africa',CN:'China'};
+const REG={US:[['JPMorgan Chase','New York'],['Bank of America','Charlotte'],['Wells Fargo','Sioux Falls'],['Chase','Columbus'],['Capital One','McLean'],['US Bank','Minneapolis'],['Truist','Atlanta'],['PNC','Pittsburgh']],
+GB:[['Barclays','London'],['HSBC','London'],['Lloyds','Leeds'],['NatWest','Edinburgh'],['Starling','London'],['Monzo','London']],
+CA:[['RBC','Toronto'],['TD Bank','Toronto'],['Scotiabank','Toronto'],['BMO','Vancouver'],['CIBC','Ottawa']],
+MX:[['BBVA México','CDMX'],['Banorte','Monterrey'],['Santander México','CDMX'],['Citibanamex','CDMX']],
+BR:[['Itaú Unibanco','São Paulo'],['Bradesco','Osasco'],['Nubank','São Paulo'],['Santander Brasil','São Paulo']],
+ES:[['Banco Santander','Madrid'],['BBVA España','Madrid'],['CaixaBank','Valencia'],['Sabadell','Barcelona']],
+DE:[['Deutsche Bank','Frankfurt'],['Commerzbank','Köln'],['N26','Berlin'],['ING Germany','Hamburg']],
+FR:[['BNP Paribas','Paris'],['Société Générale','Paris'],['Crédit Agricole','Lyon'],['Qonto','Paris']],
+IT:[['Intesa Sanpaolo','Milán'],['UniCredit','Milán'],['Banca Sella','Turín']],
+NL:[['ABN AMRO','Ámsterdam'],['ING','Róterdam'],['bunq','Ámsterdam']],PT:[['Millennium BCP','Lisboa'],['CGD','Lisboa']],
+AR:[['Banco Galicia','Buenos Aires'],['BBVA Argentina','Buenos Aires'],['Naranja X','Córdoba']],
+CL:[['Banco de Chile','Santiago'],['Santander Chile','Santiago'],['Mercado Pago','Santiago']],
+CO:[['Bancolombia','Medellín'],['Davivienda','Bogotá'],['Nu Colombia','Bogotá']],PE:[['BCP','Lima'],['BBVA Perú','Lima'],['Interbank','Lima']],
+AU:[['CommBank','Sydney'],['ANZ','Melbourne'],['NAB','Sydney']],JP:[['MUFG','Tokio'],['Mizuho','Tokio'],['Sumitomo Mitsui','Osaka'],['PayPay Bank','Tokio']],
+IN:[['HDFC Bank','Mumbai'],['ICICI Bank','Mumbai'],['Axis Bank','Bengaluru'],['SBI','Nueva Delhi']],
+ZA:[['Standard Bank','Johannesburg'],['Capitec','Stellenbosch'],['FNB','Pretoria']],
+CN:[['ICBC','Pekín'],['China Merchants','Shenzhen'],['CMB','Shenzhen']]};
+const W={VISA:['US','US','US','US','GB','CA','MX','BR','ES','DE','FR'],MASTERCARD:['US','US','GB','DE','FR','CA','BR','ES','MX','CO'],AMEX:['US','US','GB','CA','MX','JP'],DISCOVER:['US','US','CA'],UNIONPAY:['CN','CN','US'],JCB:['JP','US','GB'],MAESTRO:['ES','DE','NL','BR','PT']};
+function resolveBin(x,fcc){const h=hh(x);
+ if(!x||x.length<3)return{brand:'--',bank:'--',city:'',cc:'US',known:1};
+ if(fcc&&fcc!='A'){const l=REG[fcc],e=l[h%l.length];return{brand:brand(x),bank:e[0],city:e[1],cc:fcc,known:1}}
+ for(const r of BIN)if(x.startsWith(r[0]))return{brand:r[1],bank:r[2],cc:r[3],city:'',known:1};
+ const br=brand(x),pool=W[br]||W.VISA,cc=pool[h%pool.length],l=REG[cc],e=l[(h>>>7)%l.length];
+ return{brand:br+' · EST.',bank:e[0],city:e[1],cc,known:0}}
+/* fechas: acepta 10|31, 10/2031, 102031, 10|2031 */
+const Y=new Date().getFullYear(),C=Y-Y%100;
+const pdate=s=>{const t=D(s);if(t.length<4)return null;const m=+t.slice(0,2);let y=+t.slice(2);
+ if(y<100)y+=(y<Y%100?C+100:C);return m>=1&&m<=12&&y>1900?{m,y}:null};
+/* cuenta IA */
+const A1=['nova','luna','atlas','vega','orion','echo','astra','onyx','iris','raven','kairo','quasar','ember','zenith','solace','pixel','drift','helio','lyra','nyx'];
+const A2=['fox','wolf','star','byte','hawk','crow','wave','lynx','mint','spark','quartz','pixel','drift','raven','storm'];
+const DM=['gmail.com','outlook.com','proton.me','fastmail.com','icloud.com','mail.com'];
+function account(x,plan,gw){const s=hh(x+'|'+plan+gw);
+ const u=A1[s%A1.length]+'.'+A2[(s>>>6)%A2.length]+(100+s%900),em=u+'@'+DM[(s>>>12)%DM.length];
+ const UP='ABCDEFGHJKLMNPQRSTUVWXYZ',LO='abcdefghijkmnopqrstuvwxyz',SG='!@#$%&*?';
+ const g=n=>{const t=hh(x+plan+gw+n);return UP[t%26]+LO[(t>>>5)%26]+(t%10)+SG[(t>>>9)%SG.length]};
+ return{u,em,pw:[g(1),g(2),g(3)].join('').slice(0,12),id:'usr_'+hh(x+gw+plan).toString(36).slice(0,7).toUpperCase()}}
+function analyze(i){const x=D(N.value),op=G.options[i<0?G.selectedIndex:i],P=+op.dataset.price;
+ const R={st:0,step:9,gw:op.text.split('·')[0].trim(),plan:op.dataset.plan,cyc:op.dataset.cyc,price:P,b:resolveBin(x,$('#cc').value)};
+ if(x.length<13)return R.msg='Card Number Required',R.step=0,R;
+ if(!luhn(x))return R.msg='Card Declined (Invalid Luhn)',R.step=1,R;
+ if(D(V.value).length<3)return R.msg='Card Declined (Invalid CVV)',R.step=2,R;
+ const p=pdate(E.value);if(!p)return R.msg='Card Declined (Invalid Expiry)',R.step=2,R;
+ const nw=new Date();if(new Date(p.y,p.m,0,23,59)<nw)return R.msg='Card Declined (Expired)',R.step=2,R;
+ R.acc=account(R.plan,R.gw,R.gw),R.acc=account(x,R.plan,R.gw);
+ if($('#rk').checked&&hh(x+R.gw)%4==0)return R.msg=['Insufficient Funds','Do Not Honor (Issuer)','Restricted Card','Expired Card'][hh(x)%4],R.step=6,R;
+ R.st=1;R.msg='Suscripción activada ✅';R.tax=+(P*.08).toFixed(2);R.tot=+(P*1.08).toFixed(2);
+ R.ref='txn_'+hh(x+R.gw+R.plan).toString(36).slice(0,8).toUpperCase();R.tr=hh(x)%4;
+ R.ip=(20+hh(x)%220)+'.'+(hh(x)>>>8)%255+'.'+(hh(x)>>>16)%255;return R}
+const FLOW=t=>[['Validando formato de tarjeta',3],['Verificando Luhn',2],['Consultando BIN ante el emisor',6],['Abriendo túnel proxy',5],['Handshake TLS con '+t,12],['Desafío 3-D Secure',14],['Autorización del emisor',24],['Creando cuenta en '+t,18],['Capturando cargo',12],['Sellando recibo digital',4]];
+let LAST=null,REV=false,skip=false,T0=0,TOT=0,BUSY=0;
+const tick=ms=>{const t=performance.now();return new Promise(res=>{const id=setInterval(()=>{const c=$('#ck');
+ if(c)c.textContent=fmt(Math.min(performance.now()-T0,TOT))+' / '+fmt(TOT);
+ if(skip||performance.now()-t>=ms){clearInterval(id);res()}},60)})};
+async function run(){const R=analyze(-1),secs=+$('#spd').value||60;LAST=R;skip=false;REV=false;T0=performance.now();TOT=secs*1000;
+ const steps=FLOW(R.gw),w=steps.reduce((a,s)=>a+s[1],0);
+ O.innerHTML='<div class=hd>◀️➖➖➖ CHECKER EN CURSO ➖➖➖▶️</div><div class=log id=lg></div><div class=bar><i id=pb></i></div><div class=clock id=ck>00:00 / '+fmt(TOT)+'</div>';
+ const lg=$('#lg'),pb=$('#pb');
+ for(let i=0;i<steps.length;i++){const[label,wt]=steps[i];
+  lg.innerHTML+='<div><span class=spin>◌</span> '+label+'…</div>';await tick(Math.round(TOT*wt/w));
+  lg.lastElementChild.innerHTML='<b>✔</b> '+label;pb.style.width=(i+1)/steps.length*100+'%';
+  if(!R.st&&i>=R.step){lg.innerHTML+='<div class=no>✖ '+R.msg+'</div>';break}}
+ $('#ck')&&($('#ck').textContent=fmt(performance.now()-T0)+' / '+fmt(TOT));paint()}
+const L=(k,v,c)=>`<div><span class=k>👦 ${k}</span><span class=a> ➡️ </span><span class="${c||'v'}">${v}</span></div>`,H=t=>`<div class=hd>◀️➖➖➖ ${t} ➖➖➖▶️</div>`;
+function paint(){const R=LAST;if(!R)return;const x=D(N.value),b=R.b,ok=R.st==1,mk=$('#mk').checked&&x.length>10;
+ const card=mk?x.slice(0,6)+'•'.repeat(Math.max(0,x.length-10))+x.slice(-4):x;
+ let s=H('RESPONSE')+L('Card',card||'--')+L('Status',ok?'Approved ✅':'Declined ❌',ok?'ok':'no')+L('Result',R.msg,ok?'ok':'no')+L('Gateway',R.gw+(ok?' | Charged ⭐️':' | Attempted'));
+ if(ok)s+=H('SUBSCRIPTION')+L('Plan',R.plan)+L('Billing',R.cyc)+L('Amount','$'+R.price.toFixed(2)+' USD')+L('Tax (8%)','$'+R.tax.toFixed(2))+L('Total Charged','$'+R.tot.toFixed(2),'ok')+L('Transaction',R.ref)+L('Renewal',R.cyc=='Annual'?'Auto-renew yearly':'Auto-renew 30 days');
+ if(R.acc)s+=H('CUENTA (IA)')+L('Account ID',R.acc.id)+L('Owner',R.acc.u)+L('Email',REV?R.acc.em:'<span class=m>oculto 🤖</span>')+L('Password',REV?R.acc.pw:'<span class=m>••••••••••••</span>')+L('Credenciales','<span id=rv style="cursor:pointer;color:#0ff">👁 '+(REV?'ocultar':'ver cuenta')+'</span>');
+ s+=H('BIN')+L('Bin',x.slice(0,6)||'--')+L('Brand',b.brand)+L('Bank',b.bank+(b.city?' · '+b.city:''))+L('Country',(CN[b.cc]||b.cc)+' '+fl(b.cc))+(b.known?'':L('BIN Source','estimado por marca 🤖','m'))
+ +H('SESSION')+L('Proxy',(R.ip||'Live ✅')+' | Tries ➡️ '+(R.tr??hh(x)%3))+L('Resp. Time',(R.rt||'--')+'s')+L('Checked by',$('#by').value||'@UNKNOWN')+L('User Status',ok?'Premium ⭐️':'Free 🆓')+L('Luhn',luhn(x)?'Valid ✅':'Invalid ❌',luhn(x)?'ok':'no');
+ O.innerHTML=s}
+O.onclick=e=>{if(e.target.id=='rv'){REV=!REV;paint()}};
+function hints(){const x=D(N.value),lh=$('#lh');
+ lh.innerHTML=x?`Luhn: <span class="${luhn(x)?'ok':'no'}">${luhn(x)?'VÁLIDO ✅':'INVÁLIDO ❌'}</span> · ${x.length} dígitos · ${brand(x)}`:'Luhn: --';
+ const p=pdate(E.value),eh=$('#eh');
+ if(!p)eh.textContent='Vence: usa MM|AA o MM|AAAA';
+ else{const dd=Math.ceil((new Date(p.y,p.m,0)-new Date())/864e5);
+  eh.innerHTML=dd<0?`Vence: <span class=no>${p.m}/${p.y} · expirada</span>`:`Vence: <span class=ok>${p.m}/${p.y} · ${dd}d restantes</span>`}}
+N.oninput=()=>{const v=D(N.value).slice(0,19);N.value=v.replace(/(.{4})/g,'$1 ').trim();hints()};
+E.oninput=V.oninput=hints;
+let S=[0,0,0];const st=()=>{S.forEach((v,i)=>$('#t'+(i+1)).textContent=v);$('#t4').textContent=(S[0]?Math.round(S[1]/S[0]*100):0)+'%'};
+$('#go').onclick=async()=>{if(BUSY)return;BUSY=1;await run();LAST.rt=((performance.now()-T0)/1000).toFixed(1);paint();S[0]++;LAST.st?S[1]++:S[2]++;st();BUSY=0};
+$('#sk').onclick=()=>skip=1;
+$('#gd').onclick=()=>{const pool=BIN.map(r=>r[0]).concat(['4','5','51','22','6','35','60']);
+ let b=pool[Math.random()*pool.length|0];while(b.length<15)b+=Math.random()*10|0;
+ b=b.slice(0,15)+cd(b.slice(0,15));N.value=b.replace(/(.{4})/g,'$1 ').trim();
+ const y=new Date().getFullYear(),m=new Date().getMonth()+1+(Math.random()*36|0);
+ E.value=String(((m-1)%12)+1).padStart(2,'0')+'|'+(y+((m-1)/12|0));V.value=100+Math.random()*899|0;hints();$('#go').click()};
+$('#ms').onclick=()=>{let ok=0,r='<table><tr><th>Sitio</th><th>Total</th><th>Status</th></tr>';
+ for(let i=0;i<G.options.length;i++){const a=analyze(i);a.st&&ok++;
+  r+=a.st?`<tr><td>${a.gw}</td><td>$${a.tot.toFixed(2)}</td><td class=ok>APPROVED ✅</td></tr>`:`<tr><td>${a.gw}</td><td>--</td><td class=no>${a.msg}</td></tr>`}
+ $('#tb').innerHTML=r+`</table><div class=mini style="margin-top:8px">Aprobada en ${ok}/${G.options.length} sitios</div>`};
+$('#cp').onclick=()=>navigator.clipboard.writeText(O.innerText).then(()=>{$('#cp').textContent='✅ Copiado';setTimeout(()=>$('#cp').textContent='📋 Copiar',1200)});
+$('#cc').innerHTML='<option value=A>🌎 AUTO (según BIN)</option>'+Object.keys(REG).sort().map(k=>`<option value="${k}">${fl(k)} ${CN[k]}</option>`).join('');
+N.value='4466 2106 0173 3367';E.value='10|2031';V.value='389';hints();paint.call(null);LAST=analyze(-1);paint();
+</script></body></html>
